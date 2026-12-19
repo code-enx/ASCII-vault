@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII Vault</title>
+  <link rel="stylesheet" href="/styles.css?v=6" />
+</head>
+<body>
+  <!-- Interactive minimal ASCII particle field -->
+  <canvas id="bgAsciiCanvas" class="bg-ascii-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Bar -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">[1x/o]</span>
+        <span class="brand-name" data-scramble="ASCII-VAULT">ASCII-VAULT</span>
+      </a>
+      <div class="nav-meta">
+        <span class="meta-cell">3840x2160</span>
+        <span class="meta-cell">60FPS</span>
+        <span class="meta-cell" id="navCountPill">27 FILES</span>
+        <a href="#catalog" class="nav-link">ARCHIVE ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="ascii-tag" data-scramble="// 1 x o / GLYPH MATRIX">// 1 x o / GLYPH MATRIX</div>
+        <h1 class="hero-title">
+          <span class="title-line" data-scramble="ASCII">ASCII</span>
+          <span class="title-line" data-scramble="WALLPAPERS">WALLPAPERS</span>
+        </h1>
+      </div>
+
+      <!-- Glitch/Dissolve Live ASCII Stage -->
+      <div class="hero-stage-wrap">
+        <div class="hero-stage" id="heroStage">
+          <div class="stage-bar-top">
+            <span class="hud-label" id="heroActiveLabel">01 // ASUS TUF</span>
+            <span class="hud-coord" id="heroCoord">X:0000 Y:0000</span>
+          </div>
+          <canvas id="heroCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="controls-section" id="catalog">
+      <div class="container">
+        <div class="controls-grid">
+          <div class="search-wrap">
+            <span class="search-prefix" aria-hidden="true">&gt;_</span>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="SEARCH // ROG, LEGION, RAZER, DELL, THINKPAD..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="Clear search" hidden>CLR</button>
+            <kbd class="kbd-hint" id="kbdHint">/</kbd>
+          </div>
+
+          <div class="filter-row" id="filterPills" role="group" aria-label="Filters">
+            <button class="filter-pill active" data-filter="all" type="button">ALL [<span id="countAll">27</span>]</button>
+            <button class="filter-pill" data-filter="cat:Gaming" type="button">GAMING</button>
+            <button class="filter-pill" data-filter="cat:Ultrabook" type="button">PRO</button>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <span id="resultsStatus">27 / 27</span>
+          <span class="results-hint">HOVER :: PLAY // CLICK :: EXPAND</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="gallery-section container">
+      <div class="wallpaper-grid" id="wallpaperGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-ascii" aria-hidden="true">1x/o // 00_MATCH</div>
+        <button type="button" class="btn-solid" id="resetFiltersBtn">RESET_FILTERS</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-inner">
+      <span>ASCII-VAULT // 4K60</span>
+      <span>1 · x · o · /</span>
+    </div>
+  </footer>
+
+  <!-- Sharp Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" hidden aria-modal="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-badge" id="modalBrandBadge">ASUS</span>
+          <h2 class="modal-title" id="modalTitle">ASUS</h2>
+        </div>
+        <div class="modal-header-actions">
+          <div class="view-toggle" role="group" aria-label="View mode">
+            <button type="button" class="view-btn active" id="modeTheaterBtn">16:9</button>
+            <button type="button" class="view-btn" id="modeLaptopBtn">LAPTOP</button>
+          </div>
+          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-stage" id="modalStage">
+        <button type="button" class="nav-arrow prev" id="modalPrevBtn" aria-label="Previous">‹</button>
+        <div class="laptop-shell" id="laptopShell">
+          <div class="laptop-bezel">
+            <div class="video-frame">
+              <video id="modalVideo" controls autoplay loop playsinline></video>
+            </div>
+          </div>
+          <div class="laptop-base" aria-hidden="true"></div>
+        </div>
+        <button type="button" class="nav-arrow next" id="modalNextBtn" aria-label="Next">›</button>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-specs">
+          <span class="mspec">RES <b id="modalRes">3840x2160</b></span>
+          <span class="mspec">FPS <b id="modalFps">60</b></span>
+          <span class="mspec">SIZE <b id="modalSize">7.9 MB</b></span>
+          <span class="mspec">FX <b id="modalStyle">RAIN + SWEEP</b></span>
+        </div>
+        <a id="modalDownloadBtn" class="btn-solid modal-dl" href="#" download>DOWNLOAD_MP4 ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js?v=6" type="module"></script>
+</body>
+</html>

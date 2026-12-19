@@ -1,0 +1,9 @@
+{
+  "name": "ascii-vault",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ASCII-vault — 4K60 ASCII Laptop Logo Wallpaper Archive",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
