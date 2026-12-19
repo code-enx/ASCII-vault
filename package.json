@@ -4,6 +4,6 @@
   "type": "module",
   "description": "ASCII-vault — 4K60 ASCII Laptop Logo Wallpaper Archive",
   "scripts": {
-    "start": "node server.mjs"
+    "start": "node local-dev.mjs"
   }
 }
